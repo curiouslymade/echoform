@@ -1,0 +1,20 @@
+{
+  "name": "echoform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/check-dist.mjs",
+    "check": "node scripts/check-dist.mjs",
+    "preview": "wrangler dev",
+    "test": "node --test",
+    "images": "node scripts/make-images.mjs",
+    "protect-repo": "node scripts/protect-repo.mjs",
+    "prepare": "node scripts/setup-hooks.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "vite": "8.3.8",
+    "wrangler": "4.168.0"
+  }
+}

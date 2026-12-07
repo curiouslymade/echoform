@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="/theme.js"></script>
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <meta name="robots" content="{{robots}}">
+    <link rel="canonical" href="{{url}}">
+    <meta name="theme-color" content="{{themeColor}}">
+    <meta name="color-scheme" content="light dark">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{hubName}}">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="{{name}}">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:url" content="{{url}}">
+    <meta property="og:image" content="{{ogImage}}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{name}}: {{description}}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{name}}">
+    <meta name="twitter:description" content="{{description}}">
+    <meta name="twitter:image" content="{{ogImage}}">
+
+    <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/poiret-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <nav class="site-links" aria-label="Curiously made">
+      <a class="site-links__link" href="{{hub}}" data-hub-link><span class="site-links__icon">{{iconApps}}</span>All apps</a>
+      <a class="site-links__link" href="{{repo}}" data-source-link><span class="site-links__icon">{{iconSource}}</span>Source</a>
+    </nav>
+
+    <div class="backdrop" aria-hidden="true"><div class="backdrop__tint"></div><div class="backdrop__motifs"></div></div>
+
+    <main id="app" class="app echoform" data-state="idle">
+      <header class="top">
+        <h1 class="top__title">{{name}}</h1>
+        <p class="top__lead">Say something worth keeping.</p>
+      </header>
+
+      <section class="stage" aria-label="Your waveform">
+        <canvas class="live" id="live" aria-hidden="true"></canvas>
+        <svg class="wave" id="wave" viewBox="-2 -32 204 64" role="img" hidden><path id="shape"></path></svg>
+        <p class="timer" id="timer" aria-hidden="true" hidden></p>
+        <p class="status" id="status" role="status"></p>
+      </section>
+    </main>
+
+    <p class="counts" id="counts"></p>
+
+    <div class="dock" role="group" aria-label="Actions">
+      <button class="dock__btn dock__btn--primary" id="record" type="button" hidden><span class="dock__icon"><span class="when-off">{{iconMic}}</span><span class="when-on">{{iconStop}}</span></span><span class="visually-hidden" id="label">Record</span></button>
+      <button class="dock__btn" id="play" type="button" hidden><span class="dock__icon"><span class="when-off">{{iconPlay}}</span><span class="when-on">{{iconStop}}</span></span><span class="dock__label">Play</span></button>
+      <button class="dock__btn" id="again" type="button" hidden><span class="dock__icon">{{iconAgain}}</span><span class="dock__label">Start again</span></button>
+      <fieldset class="picks" id="picks" hidden>
+        <legend class="visually-hidden">Choose a style</legend>
+        <label class="pick">
+          <input type="radio" name="style" value="spikes" checked>
+          <span class="dock__btn"><span class="dock__icon">{{iconSpikes}}</span><span class="dock__label">Spikes</span></span>
+        </label>
+        <label class="pick">
+          <input type="radio" name="style" value="flare">
+          <span class="dock__btn"><span class="dock__icon">{{iconFlare}}</span><span class="dock__label">Flare</span></span>
+        </label>
+        <label class="pick">
+          <input type="radio" name="style" value="ribbon">
+          <span class="dock__btn"><span class="dock__icon">{{iconRibbon}}</span><span class="dock__label">Ribbon</span></span>
+        </label>
+        <label class="pick">
+          <input type="radio" name="style" value="bars">
+          <span class="dock__btn"><span class="dock__icon">{{iconBars}}</span><span class="dock__label">Bars</span></span>
+        </label>
+        <label class="pick">
+          <input type="radio" name="style" value="strands">
+          <span class="dock__btn"><span class="dock__icon">{{iconStrands}}</span><span class="dock__label">Strands</span></span>
+        </label>
+      </fieldset>
+      <button class="dock__btn" id="order" type="button" title="Order a print" hidden><span class="dock__icon">{{iconOrder}}</span><span class="dock__label">Order</span></button>
+      {{emailLink}}
+      <button class="dock__btn" type="button" data-theme-toggle hidden><span class="dock__icon"><span class="dock__moon">{{iconMoon}}</span><span class="dock__sun">{{iconSun}}</span></span><span class="dock__label">Dark</span></button>
+    </div>
+
+    <dialog class="modal" id="orderBox" aria-labelledby="orderTitle" closedby="any" data-order-url="{{orderUrl}}">
+      <button class="modal__close" id="orderClose" type="button" aria-label="Close">{{iconClose}}</button>
+      <h2 class="modal__title" id="orderTitle">Order your print</h2>
+      <svg class="modal__wave" viewBox="-2 -32 204 64" aria-hidden="true"><use href="#shape"></use></svg>
+      <p class="modal__lead" id="orderLead"></p>
+      <label class="modal__subhead" for="code">Your order code</label>
+      <textarea class="modal__code" id="code" rows="4" readonly spellcheck="false"></textarea>
+      <div class="modal__actions">
+        <a class="btn btn--primary" id="orderLink" target="_blank" rel="noopener" hidden>Copy code and open Etsy</a>
+        <button class="btn" id="copy" type="button">Copy code</button>
+      </div>
+      <p class="modal__fine" id="copied" role="status"></p>
+      <p class="modal__fine">This code is your waveform. It does not contain your voice. Keep a copy, because this page does not save it.</p>
+    </dialog>
+  </body>
+</html>

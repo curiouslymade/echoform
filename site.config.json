@@ -1,0 +1,23 @@
+{
+  "name": "Echoform",
+  "shortName": "Echoform",
+  "title": "Echoform",
+  "description": "Say a phrase, and turn your voice into a waveform for 3D printing.",
+  "url": "https://echoform.curiouslymade.dev/",
+  "hub": "https://curiouslymade.dev/",
+  "repo": "https://github.com/curiouslymade/echoform",
+  "sourceLink": true,
+  "orderUrl": "",
+  "indexed": false,
+  "themeColor": "#3b2244",
+  "backgroundColor": "#ebe3d5",
+  "services": {
+    "connect": [],
+    "img": [],
+    "media": []
+  },
+  "permissionsAllow": [
+    "microphone"
+  ],
+  "hstsPreload": false
+}

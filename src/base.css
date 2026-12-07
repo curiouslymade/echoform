@@ -1,0 +1,122 @@
+/* Base styles that every app shares: fonts, page, links, focus and the footer. */
+@font-face {
+  font-family: "Jost";
+  src: url("/fonts/jost-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poiret One";
+  src: url("/fonts/poiret-one-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* Form controls do not inherit the page font by default. */
+button, input, select, textarea { font: inherit; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 28px;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--heading-ink);
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+a { color: var(--terracotta-ink); text-underline-offset: 3px; transition: color 150ms ease-out; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+code { font-family: var(--font-mono); font-size: 15px; background: var(--surface-sunken); padding: 0 var(--space-1); border-radius: var(--radius-sm); }
+
+img { max-width: 100%; height: auto; }
+
+.app {
+  flex: 1;
+  width: 100%;
+  max-width: var(--measure-page);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+.app__title { font-size: 48px; line-height: 54px; }
+.app__lead { color: var(--ink-muted); font-size: 20px; line-height: 32px; max-width: var(--measure-text); }
+
+/* The dock: a bar at the bottom centre of each page. It links to all the apps and to the
+   source code, and switches between the day and night themes. The page leaves room for it. */
+body { padding-bottom: 112px; }
+
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-4);
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+
+.dock__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 72px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+.dock__btn:hover { background: var(--surface-hover); color: var(--ink); }
+.dock__btn[hidden] { display: none; }
+.dock__icon { display: flex; }
+.dock__icon svg { display: block; }
+.dock__label { font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.02em; }
+
+/* The Dark/Light button shows a moon in the day theme and a sun in the night theme. */
+.dock__sun { display: none; }
+:root[data-theme="night"] .dock__moon { display: none; }
+:root[data-theme="night"] .dock__sun { display: flex; }
+
+.not-found h1 { font-size: 48px; line-height: 54px; margin-bottom: var(--space-4); }
+
+@media (min-width: 720px) {
+  .app { padding: var(--space-8) var(--space-6); }
+  .app__title { font-size: 64px; line-height: 68px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
