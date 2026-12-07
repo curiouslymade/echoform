@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+Echoform Print, from https://github.com/curiouslymade/echoform
+Required Notice: Copyright (c) 2026 Paul (https://curiouslymade.dev)
+Licence: https://polyformproject.org/licenses/noncommercial/1.0.0
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echoform Print</title>
+<style>
+/*STYLE*/
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/28px var(--font-sans); }
+main { max-width: 860px; margin: 0 auto; padding: 48px 24px; }
+h1 { margin: 0; font: 400 48px/54px var(--font-display); color: var(--heading-ink); }
+p { margin: 4px 0 24px; color: var(--ink-muted); }
+label { display: block; margin-bottom: 8px; font-weight: 500; }
+textarea { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: 400 15px/22px var(--font-mono); resize: vertical; }
+svg { display: block; width: 100%; margin: 24px 0 8px; fill: var(--heading-ink); }
+#message { min-height: 28px; margin: 8px 0 16px; color: var(--ink); }
+button { height: 48px; padding: 0 32px; border: 0; border-radius: 10px; background: var(--terracotta); color: var(--on-terracotta); font: 500 17px/24px var(--font-sans); cursor: pointer; }
+button:hover { background: var(--terracotta-hover); }
+button:disabled { opacity: 0.4; cursor: default; }
+footer { margin-top: 48px; font-size: 15px; color: var(--ink-muted); }
+a { color: var(--terracotta-ink); }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Echoform Print</h1>
+<p>Turn an Echoform code into a file for a 3D printer.</p>
+<label for="text">Echoform code</label>
+<textarea id="text" rows="4" spellcheck="false" autocomplete="off" autofocus></textarea>
+<svg id="wave" viewBox="-2 -32 204 64" role="img" aria-label="The waveform in the code"><path id="shape"></path></svg>
+<div id="message" role="status"></div>
+<button id="save" type="button" disabled>Save print file</button>
+<footer>From <a href="https://echoform.curiouslymade.dev/">Echoform</a>, by <a href="https://curiouslymade.dev/">Curiously made</a>. Free to use, but not to sell.</footer>
+</main>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>
