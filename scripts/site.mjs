@@ -9,7 +9,7 @@ export const SERVICE_KINDS = ['connect', 'img', 'media', 'font', 'frame'];
 // Permissions that every site turns off. A site can allow one in site.config.json "permissionsAllow".
 export const DEFAULT_DENIED_PERMISSIONS = [
   'accelerometer', 'autoplay', 'camera', 'display-capture', 'geolocation', 'gyroscope',
-  'magnetometer', 'microphone', 'midi', 'payment', 'usb', 'browsing-topics',
+  'magnetometer', 'microphone', 'midi', 'payment', 'usb',
 ];
 
 // Names of build variables that look like secrets. Vite puts each VITE_* value in the

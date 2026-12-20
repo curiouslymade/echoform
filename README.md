@@ -41,6 +41,6 @@ You need Node.js 24, Git and [gitleaks](https://github.com/gitleaks/gitleaks).
 
 [PolyForm Noncommercial 1.0.0](LICENSE). You can use, change and share the code for any purpose that is not commercial. You cannot use it to sell prints. If you share it, or something you made from it, include the licence and this credit line:
 
-> Required Notice: Copyright (c) 2026 Paul (https://curiouslymade.dev)
+> Required Notice: Copyright (c) 2026 curiouslymade.dev (https://curiouslymade.dev)
 
 The fonts have the SIL Open Font License.
